@@ -11,6 +11,11 @@ double potentialEnergy(double m, double h) {
     return m * g * h;
 }
 
+// Высота, на которой тело массой m обладает энергией E
+double heightFromEnergy(double E, double m) {
+    return E / (m * g);
+}
+
 int main() {
     SetConsoleCP(CP_UTF8);          // русский язык в консоли
     SetConsoleOutputCP(CP_UTF8);
@@ -20,6 +25,7 @@ int main() {
     do {
         cout << "\n=== Вариант 25: потенциальная энергия ===\n";
         cout << "1. Потенциальная энергия\n";
+        cout << "2. Высота по энергии\n";
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
         cin >> choice;
@@ -30,6 +36,18 @@ int main() {
             cin >> m >> h;
             cout << "E = " << potentialEnergy(m, h) << "\n";
             break;
+        case 2: {
+            double E;
+            cout << "Введите энергию E и массу m: ";
+            cin >> E >> m;
+            if (m <= 0) {
+                cout << "Ошибка: масса должна быть больше нуля.\n";
+            }
+            else {
+                cout << "h = " << heightFromEnergy(E, m) << "\n";
+            }
+            break;
+        }
         case 0:
             cout << "Работа завершена.\n";
             break;
