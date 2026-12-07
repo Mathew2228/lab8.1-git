@@ -24,27 +24,27 @@ int main() {
     double m, h;
     do {
         cout << "\n=== Вариант 25: потенциальная энергия ===\n";
-        cout << "1. Потенциальная энергия\n";
-        cout << "2. Высота по энергии\n";
+        cout << "1. Потенциальная энергия (E = m*g*h)\n";
+        cout << "2. Высота по энергии (h = E/(m*g))\n";
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
         cin >> choice;
 
         switch (choice) {
         case 1:
-            cout << "Введите массу m и высоту h: ";
+            cout << "Введите массу m (кг) и высоту h (м): ";
             cin >> m >> h;
-            cout << "E = " << potentialEnergy(m, h) << "\n";
+            cout << "Потенциальная энергия E = " << potentialEnergy(m, h) << " Дж\n";
             break;
         case 2: {
             double E;
-            cout << "Введите энергию E и массу m: ";
+            cout << "Введите энергию E (Дж) и массу m (кг): ";
             cin >> E >> m;
             if (m <= 0) {
                 cout << "Ошибка: масса должна быть больше нуля.\n";
             }
             else {
-                cout << "h = " << heightFromEnergy(E, m) << "\n";
+                cout << "Высота h = " << heightFromEnergy(E, m) << " м\n";
             }
             break;
         }
